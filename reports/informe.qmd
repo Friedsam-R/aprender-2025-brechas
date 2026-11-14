@@ -1,0 +1,217 @@
+---
+title: "Brechas por sector y ámbito en Matemática de 6° grado"
+subtitle: "Aprender 2025: desempeño observado y estandarizado por composición estatal y privada"
+lang: es
+date: last-modified
+date-format: long
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    embed-resources: true
+    html-math-method: mathml
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: preparacion
+library(dplyr)
+library(readr)
+library(knitr)
+
+options(knitr.kable.NA = "")
+ruta <- "../output/tablas/"
+leer <- function(archivo) read_csv(paste0(ruta, archivo), show_col_types = FALSE)
+
+aud    <- leer("auditoria.csv")
+princ  <- leer("estandarizacion_2_estratos.csv")
+sens   <- leer("sensibilidad_rankings.csv")
+b_sec  <- leer("brecha_privado_estatal.csv")
+b_amb  <- leer("brecha_urbano_rural_estatal.csv")
+pesos  <- leer("pesos_estandar.csv")
+
+n1 <- function(x) format(round(x, 1), nsmall = 1, decimal.mark = ",")
+n0 <- function(x) format(round(x), big.mark = ".", decimal.mark = ",")
+etiq <- function(x) {
+  x <- sub("^Ciudad Autónoma de Buenos Aires$", "CABA", x)
+  sub("^Tierra del Fuego.*$", "Tierra del Fuego", x)
+}
+obt <- function(id) aud$obtenido[aud$control == id]
+
+total_alumnos <- obt("B1")
+pct_nac <- obt("A1")
+peso_priv <- pesos$peso[pesos$estratificacion == "2 estratos" & pesos$estrato == "Privado"]
+sp <- sens$spearman_con_observado[1]
+n_vecinos <- sum(!is.na(princ$menos_de_1pp_del_siguiente))
+n_menos1 <- sum(princ$menos_de_1pp_del_siguiente, na.rm = TRUE)
+mayor <- princ |> slice_max(abs(cambio_posiciones), n = 1, with_ties = FALSE)
+n_rural_mayor <- sum(b_amb$brecha_urbano_menos_rural_pp < 0)
+n_amb <- nrow(b_amb)
+```
+
+# Resumen
+
+- En 2025, el **`r n1(pct_nac)`%** de los `r n0(total_alumnos)` alumnos de 6° grado (ponderados) alcanzó el nivel satisfactorio o avanzado en Matemática.
+- En todas las jurisdicciones las escuelas privadas tienen un porcentaje mayor que las estatales. La brecha va de **`r n1(min(b_sec$brecha_privado_menos_estatal_pp))`** a **`r n1(max(b_sec$brecha_privado_menos_estatal_pp))`** puntos porcentuales.
+- Si todas las jurisdicciones tuvieran la misma proporción de alumnos en escuelas estatales y privadas, el ranking cambiaría poco: la correlación de Spearman entre el ranking observado y el estandarizado es **`r format(round(sp, 3), decimal.mark = ",")`**. El mayor movimiento es el de **`r etiq(mayor$jurisdiccion)`**, que pasa del puesto `r mayor$pos_obs` al `r mayor$pos_std2` (`r n1(mayor$share_privado)`% de sus alumnos asiste a escuelas privadas).
+- `r n_menos1` de las `r n_vecinos` diferencias entre jurisdicciones contiguas en el ranking estandarizado son menores a 1 punto. Por una regla fijada de antemano, **no se interpretan las posiciones del tramo medio**.
+- El análisis es **descriptivo**. Ajustar por sector no identifica el efecto de ninguna política ni de ninguna gestión, y no controla por nivel socioeconómico.
+
+# Pregunta y alcance
+
+¿Cuánto del desempeño de cada jurisdicción en Matemática de 6° grado se relaciona con cuántos alumnos asisten a escuelas estatales o privadas? Si todas las jurisdicciones tuvieran la misma composición, ¿cambia el ranking?
+
+Fuera de alcance: el nivel socioeconómico como ajuste, la evolución entre ediciones, el Relevamiento Anual y cualquier juicio sobre la gestión o la calidad de los datos de una jurisdicción.
+
+# Datos
+
+- **Fuente:** Aprender 2025, primaria 6° grado, Matemática, base agregada por jurisdicción, departamento, sector y ámbito, de los datos abiertos de la Subsecretaría de Información y Evaluación Educativa (Secretaría de Educación de la Nación).
+- **Estructura:** 1.191 filas y 361 columnas. Cada fila combina jurisdicción, departamento, sector (estatal o privado) y ámbito (urbano o rural), con conteos ya ponderados.
+- **Indicador:** porcentaje de alumnos en nivel satisfactorio o avanzado, calculado siempre **sumando conteos** y nunca promediando porcentajes de celdas.
+- **Casilleros vacíos** en las columnas de desempeño: se interpretan como cero. Los totales reproducen las cifras oficiales (ver la auditoría).
+- Los datos no se incluyen en el repositorio; las instrucciones de descarga están en `data/README.md`.
+
+# Método
+
+**Estandarización directa por sector.** Para cada jurisdicción $j$, con tasas $p_{jh}$ en cada estrato $h$ (estatal, privado) y pesos nacionales $w_h$ (proporción de alumnos del país en cada estrato; privado = `r format(round(peso_priv, 3), decimal.mark = ",")`):
+
+$$p^{est}_j = \sum_{h} w_h p_{jh}$$
+
+La diferencia entre el valor observado y el estandarizado es el efecto de la composición. Con los pesos propios de cada jurisdicción se recupera exactamente el valor observado (prueba incluida en el código).
+
+**Reglas fijadas antes de ver resultados:**
+
+1. Estratificación principal con 2 estratos (estatal y privado), válida para las 24 jurisdicciones.
+2. No se interpretan diferencias de posición entre jurisdicciones separadas por menos de 1 punto porcentual, porque la base agregada no permite calcular intervalos de muestreo.
+3. Se reportan todas las especificaciones corridas, incluidas las que no cambian el ranking.
+
+# Auditoría de los datos
+
+Antes de analizar se reprodujeron cifras oficiales publicadas. En los porcentajes (controles A1 a A5) las diferencias son menores a 0,05 puntos, es decir, están dentro del redondeo a un decimal. Los controles B verifican el total de alumnos y la consistencia interna de los estratos.
+
+```{r}
+#| label: tabla-auditoria
+aud |>
+  filter(resultado %in% c("OK", "FALLA")) |>
+  transmute(
+    Control = control, Descripción = descripcion,
+    Esperado = esperado, Obtenido = obtenido, Diferencia = diferencia,
+    Resultado = resultado
+  ) |>
+  kable(digits = 3, format.args = list(decimal.mark = ",", big.mark = "."),
+        align = "llrrrc")
+```
+
+Información adicional de la auditoría:
+
+```{r}
+#| label: tabla-info
+aud |>
+  filter(resultado == "INFO") |>
+  transmute(
+    Descripción = descripcion,
+    Valor = ifelse(control == "I5", format(round(obtenido, 3), decimal.mark = ","), n0(obtenido))
+  ) |>
+  kable(align = "lr")
+```
+
+La Pampa da una décima por debajo del valor publicado, y no se conoce la causa. Se informa sin corregir.
+
+# Resultados
+
+## Desempeño por jurisdicción
+
+![](../output/figuras/fig1_pct_sat_av_por_jurisdiccion.png){fig-alt="Barras horizontales con el porcentaje de alumnos en nivel satisfactorio o avanzado por jurisdicción, ordenadas de mayor a menor."}
+
+## Brecha entre escuelas privadas y estatales
+
+![](../output/figuras/fig2_brecha_privado_estatal.png){fig-alt="Barras horizontales con la diferencia en puntos porcentuales entre escuelas privadas y estatales por jurisdicción."}
+
+## Brecha urbano-rural dentro del sector estatal
+
+Solo para las `r n_amb` jurisdicciones con al menos 500 alumnos en cada estrato (quedan afuera CABA, Santa Cruz y Tierra del Fuego).
+
+```{r}
+#| label: tabla-ambito
+b_amb |>
+  transmute(
+    Jurisdicción = etiq(jurisdiccion),
+    `Urbano (%)` = `pct_sat_av_Estatal urbano`,
+    `Rural (%)` = `pct_sat_av_Estatal rural`,
+    `Brecha urbano - rural (pp)` = brecha_urbano_menos_rural_pp
+  ) |>
+  kable(digits = 1, format.args = list(decimal.mark = ","), align = "lrrr")
+```
+
+En `r n_rural_mayor` de las `r n_amb` jurisdicciones, las escuelas estatales rurales tienen un porcentaje **mayor** que las urbanas. Es un patrón de los datos, no un error de cálculo (se contrastó con una implementación independiente). **No se interpreta**: no se conocen la participación por ámbito ni qué escuelas componen cada estrato.
+
+## Ranking observado y estandarizado
+
+![](../output/figuras/fig3_observado_vs_estandarizado.png){fig-alt="Puntos que comparan el porcentaje observado con el estandarizado por sector para cada jurisdicción."}
+
+```{r}
+#| label: tabla-principal
+princ |>
+  transmute(
+    Jurisdicción = etiq(jurisdiccion),
+    `Observado (%)` = p_obs,
+    `Estandarizado (%)` = p_std2,
+    `Efecto composición (pp)` = efecto_composicion_pp,
+    `Alumnos en privadas (%)` = share_privado,
+    `Puesto observado` = pos_obs,
+    `Puesto estandarizado` = pos_std2,
+    `Menos de 1 pp del siguiente` = ifelse(menos_de_1pp_del_siguiente, "sí", "no")
+  ) |>
+  kable(digits = c(NA, 1, 1, 1, 1, 0, 0, NA), format.args = list(decimal.mark = ","),
+        align = "lrrrrrrc")
+```
+
+Lectura permitida: el ranking cambia poco al ajustar por sector, y los movimientos grandes se concentran en jurisdicciones con una composición muy distinta de la nacional. Esta tabla no explica por qué difieren las jurisdicciones.
+
+## Sensibilidad
+
+```{r}
+#| label: tabla-sensibilidad
+sens |>
+  transmute(
+    Especificación = especificacion,
+    Jurisdicciones = n_jurisdicciones,
+    `Correlación de Spearman` = spearman_con_observado,
+    `Mayor cambio de puestos` = max_cambio_posiciones
+  ) |>
+  kable(digits = c(NA, 0, 3, 0), format.args = list(decimal.mark = ","), align = "lrrr")
+```
+
+El resultado general se mantiene en un rango estrecho entre especificaciones: la correlación va de `r format(round(min(sens$spearman_con_observado), 2), decimal.mark = ",")` a `r format(round(max(sens$spearman_con_observado), 2), decimal.mark = ",")`.
+
+# Limitaciones
+
+1. **Estandarización solo por sector**: no se ajusta por nivel socioeconómico ni por ámbito, así que quedan diferencias de contexto sin controlar.
+2. **Sin intervalos de muestreo**: la base viene agregada y ponderada. Los rankings cercanos no son distinguibles.
+3. **Pesos de 2025**: dependen de la composición nacional de ese año.
+4. **Ponderadores**: las bases ya vienen ponderadas, y no se leyó el documento que explica qué representan los pesos ni cómo se trata la no respuesta.
+5. **Foto de un año**: no dice nada sobre evolución.
+6. **Descriptivo**: nada de lo anterior debe leerse como efecto de la gestión, de una política o de la calidad de una jurisdicción.
+
+# Reproducibilidad
+
+El código, el diseño del análisis (con todas las reglas fijadas de antemano) y las instrucciones de descarga están en el repositorio. Para regenerar este informe:
+
+```
+Rscript R/01_carga.R
+Rscript R/02_auditoria.R
+Rscript R/03_indicadores.R
+Rscript R/04_estandarizacion.R
+quarto render reports/informe.qmd
+```
+
+```{r}
+#| label: sesion
+vers <- function(p) as.character(packageVersion(p))
+cat("Versión de R:", R.version.string, "\n")
+cat("dplyr", vers("dplyr"), "| readr", vers("readr"), "| knitr", vers("knitr"), "\n")
+```

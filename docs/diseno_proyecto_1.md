@@ -2,7 +2,7 @@
 
 **Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025): ¿cambia el ranking provincial si todas las provincias tuvieran la misma composición?**
 
-Estado: v0.2 (10 de noviembre de 2026). Las fases 1 a 4 se ejecutaron en R 4.3.3 (readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1, ggplot2 3.4.4) y las tablas se contrastaron con un cálculo independiente en Python. Las fases 5 en adelante no se ejecutaron.
+Estado: v0.3 (14 de noviembre de 2026). Las fases 1 a 5 se ejecutaron en R 4.3.3 (readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1, ggplot2 3.4.4) y las tablas se contrastaron con un cálculo independiente en Python. La fase 6 (publicación) no se ejecutó.
 
 Convención: **[V]** verificado, **[S]** supuesto, **[P]** pendiente.
 
@@ -143,7 +143,7 @@ Semana 1 (10 al 16): fases 0 a 3. Semana 2 (17 al 23): fases 4 a 6.
 - **Pesos estándar (3 estratos):** estatal urbano 0,6408; privado 0,2693; estatal rural 0,0900. Con 2 estratos: estatal 0,7307; privado 0,2693 [V].
 - **Elegibilidad para 3 estratos:** no elegibles CABA (0 alumnos en estatal rural), Santa Cruz (93) y Tierra del Fuego (5); elegibles las otras 21 [V].
 - **Brecha privado menos estatal:** entre 14,2 y 30,0 puntos según la jurisdicción [V].
-- **Brecha urbano menos rural, dentro del sector estatal (21 jurisdicciones):** va de -18,9 a +7,3 puntos. En 12 jurisdicciones las escuelas estatales rurales tienen un porcentaje mayor que las urbanas; a nivel nacional, 50,9% contra 48,2% [V]. Es un patrón de los datos, no un error de cálculo (contrastado con una implementación independiente). **No se interpreta:** no se conoce la participación por ámbito ni qué escuelas componen cada estrato [P].
+- **Brecha urbano menos rural, dentro del sector estatal (21 jurisdicciones):** va de -18,9 a +7,3 puntos. En 16 de las 21 jurisdicciones las escuelas estatales rurales tienen un porcentaje mayor que las urbanas; a nivel nacional, 50,9% contra 48,2% [V]. (Una versión anterior de este documento decía 12; era un error de lectura.) Es un patrón de los datos, no un error de cálculo (contrastado con una implementación independiente). **No se interpreta:** no se conoce la participación por ámbito ni qué escuelas componen cada estrato [P].
 
 **Fase 4: estandarización por sector (2 estratos, pesos nacionales: estatal 0,7307 y privado 0,2693).**
 

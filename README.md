@@ -1,6 +1,6 @@
 # Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025)
 
-> **Estado: análisis v0.x, en construcción.** Fases 0 a 4 completas (estructura, carga, auditoría, indicadores descriptivos y estandarización por sector). Faltan el informe y la redacción de conclusiones.
+> **Estado: análisis v0.x, en construcción.** Fases 0 a 5 completas (estructura, carga, auditoría, indicadores descriptivos, estandarización por sector e informe en Quarto). Falta la publicación.
 
 ## Pregunta
 
@@ -26,7 +26,7 @@ Estandarización directa por sector (y, como análisis secundario, por sector y 
 │   └── diseno_proyecto_1.md especificación del análisis
 ├── R/                       scripts numerados, uno por fase (00_helpers.R es de uso común)
 ├── output/                  tablas y figuras generadas (no se suben)
-└── reports/                 informe en Quarto
+└── reports/                 informe en Quarto (informe.qmd)
 ```
 
 ## Cómo reproducir
@@ -39,6 +39,7 @@ Rscript R/01_carga.R
 Rscript R/02_auditoria.R
 Rscript R/03_indicadores.R
 Rscript R/04_estandarizacion.R
+quarto render reports/informe.qmd
 ```
 
 Los scripts frenan con un error si alguna dimensión o control de auditoría no coincide con lo esperado. Las tablas y figuras quedan en `output/`. Probado con R 4.3.3, readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1 y ggplot2 3.4.4. Solo usa paquetes del tidyverse.
