@@ -1,0 +1,56 @@
+# Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025)
+
+> **Estado: análisis v0.x, en construcción.** Fases 0 a 4 completas (estructura, carga, auditoría, indicadores descriptivos y estandarización por sector). Faltan el informe y la redacción de conclusiones.
+
+## Pregunta
+
+¿Cuánto del desempeño de cada provincia en Matemática de 6° grado depende de cuántos alumnos van a escuelas estatales urbanas, estatales rurales y privadas? Si todas las provincias tuvieran la misma composición, ¿cambia el ranking?
+
+Es un análisis **descriptivo**. Estandarizar por composición no aísla un efecto de gestión ni de política: solo muestra cuánto del ranking observado se explica por la mezcla de sectores y ámbitos.
+
+## Datos
+
+Aprender 2025, primaria 6° grado, Matemática, base agregada por departamento, sector y ámbito, de los datos abiertos de la Subsecretaría de Información y Evaluación Educativa (Secretaría de Educación de la Nación). Los datos **no se incluyen en este repositorio**: las instrucciones de descarga están en [`data/README.md`](data/README.md).
+
+## Método
+
+Estandarización directa por sector (y, como análisis secundario, por sector y ámbito), con los pesos de la composición nacional. Todas las reglas están fijadas de antemano en [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md), junto con los controles de auditoría, la sensibilidad y las limitaciones.
+
+## Estructura
+
+```
+├── README.md
+├── data/
+│   └── README.md            instrucciones de descarga (los datos no se suben)
+├── docs/
+│   └── diseno_proyecto_1.md especificación del análisis
+├── R/                       scripts numerados, uno por fase (00_helpers.R es de uso común)
+├── output/                  tablas y figuras generadas (no se suben)
+└── reports/                 informe en Quarto
+```
+
+## Cómo reproducir
+
+1. Descargar el CSV como indica [`data/README.md`](data/README.md) y guardarlo como `data/raw/aprender_2025_mat.csv`.
+2. Desde la raíz del proyecto, con una sesión de R en UTF-8:
+
+```bash
+Rscript R/01_carga.R
+Rscript R/02_auditoria.R
+Rscript R/03_indicadores.R
+Rscript R/04_estandarizacion.R
+```
+
+Los scripts frenan con un error si alguna dimensión o control de auditoría no coincide con lo esperado. Las tablas y figuras quedan en `output/`. Probado con R 4.3.3, readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1 y ggplot2 3.4.4. Solo usa paquetes del tidyverse.
+
+## Limitaciones
+
+Ver la sección 7 de [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md).
+
+## Autor
+
+Completar con nombre y enlace de contacto.
+
+## Licencia
+
+Pendiente de definir.
