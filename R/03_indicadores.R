@@ -107,8 +107,8 @@ pct_nacional <- 100 * sum(datos$n_sat_av) / total_alumnos
 fig1 <- por_jur |>
   mutate(etiqueta = etiqueta_jur(jurisdiccion)) |>
   ggplot(aes(x = reorder(etiqueta, pct_sat_av), y = pct_sat_av)) +
-  geom_col(fill = "grey35", width = 0.7) +
-  geom_hline(yintercept = pct_nacional, linetype = "dashed") +
+  geom_col(fill = paleta$azul, width = 0.7) +
+  geom_hline(yintercept = pct_nacional, linetype = "dashed", color = paleta$gris_oscuro) +
   geom_text(aes(y = 85, label = sprintf("%.1f", pct_sat_av)), hjust = 1, size = 3) +
   scale_y_continuous(limits = c(0, 85), expand = c(0, 0)) +
   coord_flip() +
@@ -117,13 +117,13 @@ fig1 <- por_jur |>
     subtitle = sprintf("Matemática, 6° grado, 2025. Línea punteada: total nacional (%.1f%%).", pct_nacional),
     x = NULL, y = "% de alumnos", caption = fuente
   ) +
-  theme_minimal(base_size = 11)
+  tema_informe()
 ggsave("output/figuras/fig1_pct_sat_av_por_jurisdiccion.png", fig1, width = 8, height = 7, dpi = 150, bg = "white")
 
 fig2 <- brecha_sector |>
   mutate(etiqueta = etiqueta_jur(jurisdiccion)) |>
   ggplot(aes(x = reorder(etiqueta, brecha_privado_menos_estatal_pp), y = brecha_privado_menos_estatal_pp)) +
-  geom_col(fill = "grey35", width = 0.7) +
+  geom_col(fill = paleta$azul, width = 0.7) +
   geom_text(aes(y = 35, label = sprintf("%.1f", brecha_privado_menos_estatal_pp)), hjust = 1, size = 3) +
   scale_y_continuous(limits = c(0, 35), expand = c(0, 0)) +
   coord_flip() +
@@ -132,7 +132,7 @@ fig2 <- brecha_sector |>
     subtitle = "Diferencia en puntos porcentuales de alumnos en nivel satisfactorio o avanzado.\nMatemática, 6° grado, 2025.",
     x = NULL, y = "Puntos porcentuales (privado menos estatal)", caption = fuente
   ) +
-  theme_minimal(base_size = 11)
+  tema_informe()
 ggsave("output/figuras/fig2_brecha_privado_estatal.png", fig2, width = 8, height = 7, dpi = 150, bg = "white")
 
 # 6. Resumen por consola

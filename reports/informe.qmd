@@ -10,7 +10,7 @@ format:
     toc-title: "Contenido"
     number-sections: true
     embed-resources: true
-    html-math-method: mathml
+    css: estilo.css
 execute:
   echo: false
   warning: false
@@ -53,6 +53,11 @@ n_rural_mayor <- sum(b_amb$brecha_urbano_menos_rural_pp < 0)
 n_amb <- nrow(b_amb)
 ```
 
+::: {.callout-note}
+## Sobre este informe
+Elaboración propia a partir de datos abiertos de la Secretaría de Educación de la Nación. **No es una publicación oficial** de la Secretaría ni refleja su posición. Los colores de este informe están inspirados en tableros públicos de datos educativos; no se usan logos, escudos ni tipografías institucionales.
+:::
+
 # Resumen
 
 - En 2025, el **`r n1(pct_nac)`%** de los `r n0(total_alumnos)` alumnos de 6° grado (ponderados) alcanzó el nivel satisfactorio o avanzado en Matemática.
@@ -77,9 +82,9 @@ Fuera de alcance: el nivel socioeconómico como ajuste, la evolución entre edic
 
 # Método
 
-**Estandarización directa por sector.** Para cada jurisdicción $j$, con tasas $p_{jh}$ en cada estrato $h$ (estatal, privado) y pesos nacionales $w_h$ (proporción de alumnos del país en cada estrato; privado = `r format(round(peso_priv, 3), decimal.mark = ",")`):
+**Estandarización directa por sector.** Para cada jurisdicción *j*, con tasas *p*<sub>jh</sub> en cada estrato *h* (estatal, privado) y pesos nacionales *w*<sub>h</sub> (proporción de alumnos del país en cada estrato; privado = `r format(round(peso_priv, 3), decimal.mark = ",")`):
 
-$$p^{est}_j = \sum_{h} w_h p_{jh}$$
+<p style="text-align:center; font-size:1.2em;"><em>p</em><sub>j</sub><sup>est</sup> = Σ<sub>h</sub> <em>w</em><sub>h</sub> · <em>p</em><sub>jh</sub></p>
 
 La diferencia entre el valor observado y el estandarizado es el efecto de la composición. Con los pesos propios de cada jurisdicción se recupera exactamente el valor observado (prueba incluida en el código).
 

@@ -154,16 +154,16 @@ largo <- principal |>
 orden <- principal |> mutate(etiqueta = etiqueta_jur(jurisdiccion)) |> arrange(p_obs) |> pull(etiqueta)
 
 fig3 <- ggplot(largo, aes(x = valor, y = factor(etiqueta, orden))) +
-  geom_line(aes(group = etiqueta), color = "grey70") +
-  geom_point(aes(shape = tipo, fill = tipo), size = 2.8, color = "grey20") +
+  geom_line(aes(group = etiqueta), color = paleta$gris_medio) +
+  geom_point(aes(shape = tipo, fill = tipo), size = 2.8, color = paleta$azul) +
   scale_shape_manual(values = c("Observado" = 21, "Estandarizado por sector" = 24)) +
-  scale_fill_manual(values = c("Observado" = "white", "Estandarizado por sector" = "grey30")) +
+  scale_fill_manual(values = c("Observado" = "white", "Estandarizado por sector" = paleta$azul)) +
   labs(
     title = "Desempeño observado y estandarizado por sector, por jurisdicción",
     subtitle = "% de alumnos en nivel satisfactorio o avanzado. Matemática, 6° grado, 2025.\nEstandarizado: todas las jurisdicciones con la composición estatal/privada nacional.",
     x = "% de alumnos", y = NULL, shape = NULL, fill = NULL, caption = fuente
   ) +
-  theme_minimal(base_size = 11) +
+  tema_informe() +
   theme(legend.position = "bottom")
 ggsave("output/figuras/fig3_observado_vs_estandarizado.png", fig3, width = 8, height = 7.5, dpi = 150, bg = "white")
 

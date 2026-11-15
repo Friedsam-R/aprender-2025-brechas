@@ -1,6 +1,8 @@
 # Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025)
 
-> **Estado: análisis v0.x, en construcción.** Fases 0 a 5 completas (estructura, carga, auditoría, indicadores descriptivos, estandarización por sector e informe en Quarto). Falta publicar el informe como página web.
+> **Elaboración propia a partir de datos abiertos. No es una publicación oficial de la Secretaría de Educación de la Nación ni refleja su posición.**
+
+> **Estado: análisis v0.x, en construcción.** Fases 0 a 5 completas (estructura, carga, auditoría, indicadores descriptivos, estandarización por sector e informe en Quarto). Informe publicado como página web: https://friedsam-r.github.io/aprender-2025-brechas/reports/informe.html
 
 ## Pregunta
 

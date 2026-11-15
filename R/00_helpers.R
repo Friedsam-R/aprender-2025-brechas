@@ -38,3 +38,23 @@ etiqueta_jur <- function(x) {
   x <- sub("^Ciudad Autónoma de Buenos Aires$", "CABA", x)
   sub("^Tierra del Fuego.*$", "Tierra del Fuego", x)
 }
+
+# Paleta de este proyecto: azul oscuro y grises, tomados de tableros publicos de datos
+# educativos. Es una inspiracion de color: no incluye logos ni escudos y no es una pieza oficial.
+paleta <- list(
+  azul = "#242C4F",
+  gris_oscuro = "#333333",
+  gris_medio = "#9EA1B1",
+  gris_claro = "#E7E7E7"
+)
+
+tema_informe <- function() {
+  ggplot2::theme_minimal(base_size = 11) +
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(face = "bold", color = paleta$azul),
+      plot.subtitle = ggplot2::element_text(color = paleta$gris_oscuro),
+      plot.caption = ggplot2::element_text(color = paleta$gris_oscuro),
+      panel.grid.minor = ggplot2::element_blank(),
+      panel.grid.major = ggplot2::element_line(color = paleta$gris_claro)
+    )
+}
