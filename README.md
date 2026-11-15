@@ -50,8 +50,8 @@ Ver la sección 7 de [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md).
 
 ## Autor
 
-Completar con nombre y enlace de contacto.
+Carlos Friedsam · [LinkedIn](https://www.linkedin.com/in/carlos-friedsam-93709513b/)
 
 ## Licencia
 
-Pendiente de definir.
+El código se distribuye bajo licencia MIT (ver [`LICENSE`](LICENSE)). Los datos de origen no se incluyen en este repositorio y se rigen por los términos de uso del portal de datos abiertos de la Secretaría de Educación de la Nación; conviene verificarlos antes de reutilizarlos.
