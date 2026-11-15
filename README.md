@@ -1,12 +1,18 @@
 # Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025)
 
-> **Estado: análisis v0.x, en construcción.** Fases 0 a 5 completas (estructura, carga, auditoría, indicadores descriptivos, estandarización por sector e informe en Quarto). Falta la publicación.
+> **Estado: análisis v0.x, en construcción.** Fases 0 a 5 completas (estructura, carga, auditoría, indicadores descriptivos, estandarización por sector e informe en Quarto). Falta publicar el informe como página web.
 
 ## Pregunta
 
-¿Cuánto del desempeño de cada provincia en Matemática de 6° grado depende de cuántos alumnos van a escuelas estatales urbanas, estatales rurales y privadas? Si todas las provincias tuvieran la misma composición, ¿cambia el ranking?
+¿Cuánto del desempeño de cada provincia en Matemática de 6° grado se relaciona con cuántos alumnos van a escuelas estatales urbanas, estatales rurales y privadas? Si todas las provincias tuvieran la misma composición, ¿cambia el ranking?
 
 Es un análisis **descriptivo**. Estandarizar por composición no aísla un efecto de gestión ni de política: solo muestra cuánto del ranking observado se explica por la mezcla de sectores y ámbitos.
+
+## Resultado principal
+
+![Porcentaje de alumnos en nivel satisfactorio o avanzado en Matemática de 6° grado, observado y estandarizado por sector, por jurisdicción](docs/img/fig3_observado_vs_estandarizado.png)
+
+Al estandarizar por la composición estatal y privada, el ranking de jurisdicciones cambia poco (correlación de Spearman de 0,95 entre el ranking observado y el estandarizado). El análisis completo, con su auditoría y sus limitaciones, está en [`reports/informe.html`](reports/informe.html).
 
 ## Datos
 
@@ -42,7 +48,7 @@ Rscript R/04_estandarizacion.R
 quarto render reports/informe.qmd
 ```
 
-Los scripts frenan con un error si alguna dimensión o control de auditoría no coincide con lo esperado. Las tablas y figuras quedan en `output/`. Probado con R 4.3.3, readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1 y ggplot2 3.4.4. Solo usa paquetes del tidyverse.
+Los scripts frenan con un error si alguna dimensión o control de auditoría no coincide con lo esperado. Las tablas y figuras quedan en `output/`. Probado con R 4.3.3 (readr 2.1.5, dplyr 1.1.4, tidyr 1.3.1, ggplot2 3.4.4) y con R 4.6.0 (dplyr 1.2.1, readr 2.2.0, knitr 1.51), con resultados idénticos. Solo usa paquetes del tidyverse.
 
 ## Limitaciones
 

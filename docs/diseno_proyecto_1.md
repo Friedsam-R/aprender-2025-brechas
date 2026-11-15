@@ -10,7 +10,7 @@ Convención: **[V]** verificado, **[S]** supuesto, **[P]** pendiente.
 
 ## 1. Pregunta y alcance
 
-**Pregunta.** ¿Cuánto del desempeño de cada provincia depende de cuántos alumnos van a escuelas estatales urbanas, estatales rurales y privadas? Si todas las provincias tuvieran la misma composición, ¿cambia el ranking?
+**Pregunta.** ¿Cuánto del desempeño de cada provincia se relaciona con cuántos alumnos van a escuelas estatales urbanas, estatales rurales y privadas? Si todas las provincias tuvieran la misma composición, ¿cambia el ranking?
 
 **Es descriptivo.** Estandarizar por composición no aísla un efecto de gestión ni de política. Solo muestra cuánto del ranking observado se explica por la mezcla de sectores y ámbitos.
 
