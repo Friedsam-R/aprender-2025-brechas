@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Brechas por sector y ámbito en Matemática de 6° grado</title>
+<title>Brechas por sector y ámbito en Matemática de 6° grado y ranking estandarizado por sector</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -2207,7 +2207,7 @@ blockquote { border-left: 4px solid var(--azul); }
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Brechas por sector y ámbito en Matemática de 6° grado</h1>
+<h1 class="title">Brechas por sector y ámbito en Matemática de 6° grado y ranking estandarizado por sector</h1>
 <p class="subtitle lead">Aprender 2025: desempeño observado y estandarizado por composición estatal y privada</p>
 </div>
 
@@ -2250,7 +2250,7 @@ blockquote { border-left: 4px solid var(--azul); }
 <li>En 2025, el <strong>55,0%</strong> de los 752.018 alumnos de 6° grado (ponderados) alcanzó el nivel satisfactorio o avanzado en Matemática.</li>
 <li>En todas las jurisdicciones las escuelas privadas tienen un porcentaje mayor que las estatales. La brecha va de <strong>14,2</strong> a <strong>30,0</strong> puntos porcentuales.</li>
 <li>Si todas las jurisdicciones tuvieran la misma proporción de alumnos en escuelas estatales y privadas, el ranking cambiaría poco: la correlación de Spearman entre el ranking observado y el estandarizado es <strong>0,951</strong>. El mayor movimiento es el de <strong>Buenos Aires</strong>, que pasa del puesto 5 al 12 (33,7% de sus alumnos asiste a escuelas privadas).</li>
-<li>15 de las 23 diferencias entre jurisdicciones contiguas en el ranking estandarizado son menores a 1 punto. Por una regla fijada de antemano, <strong>no se interpretan las posiciones del tramo medio</strong>.</li>
+<li>15 de las 23 diferencias entre jurisdicciones contiguas en el ranking estandarizado son menores a 1 punto. Por una regla fijada antes de calcular la estandarización, <strong>no se interpretan las posiciones del tramo medio</strong>.</li>
 <li>El análisis es <strong>descriptivo</strong>. Ajustar por sector no identifica el efecto de ninguna política ni de ninguna gestión, y no controla por nivel socioeconómico.</li>
 </ul>
 </section>
@@ -2276,7 +2276,7 @@ blockquote { border-left: 4px solid var(--azul); }
 <em>p</em><sub>j</sub><sup>est</sup> = Σ<sub>h</sub> <em>w</em><sub>h</sub> · <em>p</em><sub>jh</sub>
 </p>
 <p>La diferencia entre el valor observado y el estandarizado es el efecto de la composición. Con los pesos propios de cada jurisdicción se recupera exactamente el valor observado (prueba incluida en el código).</p>
-<p><strong>Reglas fijadas antes de ver resultados:</strong></p>
+<p><strong>Reglas fijadas antes de calcular la estandarización:</strong> cuando se fijaron, ya se conocía el desempeño observado por jurisdicción, que se había auditado antes; lo que no se había calculado era la estandarización ni sus sensibilidades.</p>
 <ol type="1">
 <li>Estratificación principal con 2 estratos (estatal y privado), válida para las 24 jurisdicciones.</li>
 <li>No se interpretan diferencias de posición entre jurisdicciones separadas por menos de 1 punto porcentual, porque la base agregada no permite calcular intervalos de muestreo.</li>
@@ -2953,7 +2953,7 @@ blockquote { border-left: 4px solid var(--azul); }
 </section>
 <section id="reproducibilidad" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Reproducibilidad</h1>
-<p>El código, el diseño del análisis (con todas las reglas fijadas de antemano) y las instrucciones de descarga están en el repositorio. Para regenerar este informe:</p>
+<p>El código, el diseño del análisis (con todas las reglas fijadas antes de calcular la estandarización) y las instrucciones de descarga están en el repositorio. Para regenerar este informe:</p>
 <pre><code>Rscript R/01_carga.R
 Rscript R/02_auditoria.R
 Rscript R/03_indicadores.R

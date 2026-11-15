@@ -1,4 +1,4 @@
-# Brechas por sector y ámbito en Matemática de 6° grado (Aprender 2025)
+# Brechas por sector y ámbito en Matemática de 6° grado y ranking estandarizado por sector (Aprender 2025)
 
 > **Elaboración propia a partir de datos abiertos. No es una publicación oficial de la Secretaría de Educación de la Nación ni refleja su posición.**
 
@@ -22,7 +22,7 @@ Aprender 2025, primaria 6° grado, Matemática, base agregada por departamento, 
 
 ## Método
 
-Estandarización directa por sector (y, como análisis secundario, por sector y ámbito), con los pesos de la composición nacional. Todas las reglas están fijadas de antemano en [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md), junto con los controles de auditoría, la sensibilidad y las limitaciones.
+Estandarización directa por sector (y, como análisis secundario, por sector y ámbito), con los pesos de la composición nacional. Todas las reglas se fijaron antes de calcular la estandarización y están en [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md), junto con los controles de auditoría, la sensibilidad y las limitaciones.
 
 ## Estructura
 

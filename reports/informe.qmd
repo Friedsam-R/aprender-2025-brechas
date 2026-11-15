@@ -1,5 +1,5 @@
 ---
-title: "Brechas por sector y ámbito en Matemática de 6° grado"
+title: "Brechas por sector y ámbito en Matemática de 6° grado y ranking estandarizado por sector"
 subtitle: "Aprender 2025: desempeño observado y estandarizado por composición estatal y privada"
 lang: es
 date: last-modified
@@ -63,7 +63,7 @@ Elaboración propia a partir de datos abiertos de la Secretaría de Educación d
 - En 2025, el **`r n1(pct_nac)`%** de los `r n0(total_alumnos)` alumnos de 6° grado (ponderados) alcanzó el nivel satisfactorio o avanzado en Matemática.
 - En todas las jurisdicciones las escuelas privadas tienen un porcentaje mayor que las estatales. La brecha va de **`r n1(min(b_sec$brecha_privado_menos_estatal_pp))`** a **`r n1(max(b_sec$brecha_privado_menos_estatal_pp))`** puntos porcentuales.
 - Si todas las jurisdicciones tuvieran la misma proporción de alumnos en escuelas estatales y privadas, el ranking cambiaría poco: la correlación de Spearman entre el ranking observado y el estandarizado es **`r format(round(sp, 3), decimal.mark = ",")`**. El mayor movimiento es el de **`r etiq(mayor$jurisdiccion)`**, que pasa del puesto `r mayor$pos_obs` al `r mayor$pos_std2` (`r n1(mayor$share_privado)`% de sus alumnos asiste a escuelas privadas).
-- `r n_menos1` de las `r n_vecinos` diferencias entre jurisdicciones contiguas en el ranking estandarizado son menores a 1 punto. Por una regla fijada de antemano, **no se interpretan las posiciones del tramo medio**.
+- `r n_menos1` de las `r n_vecinos` diferencias entre jurisdicciones contiguas en el ranking estandarizado son menores a 1 punto. Por una regla fijada antes de calcular la estandarización, **no se interpretan las posiciones del tramo medio**.
 - El análisis es **descriptivo**. Ajustar por sector no identifica el efecto de ninguna política ni de ninguna gestión, y no controla por nivel socioeconómico.
 
 # Pregunta y alcance
@@ -88,7 +88,7 @@ Fuera de alcance: el nivel socioeconómico como ajuste, la evolución entre edic
 
 La diferencia entre el valor observado y el estandarizado es el efecto de la composición. Con los pesos propios de cada jurisdicción se recupera exactamente el valor observado (prueba incluida en el código).
 
-**Reglas fijadas antes de ver resultados:**
+**Reglas fijadas antes de calcular la estandarización:** cuando se fijaron, ya se conocía el desempeño observado por jurisdicción, que se había auditado antes; lo que no se había calculado era la estandarización ni sus sensibilidades.
 
 1. Estratificación principal con 2 estratos (estatal y privado), válida para las 24 jurisdicciones.
 2. No se interpretan diferencias de posición entre jurisdicciones separadas por menos de 1 punto porcentual, porque la base agregada no permite calcular intervalos de muestreo.
@@ -204,7 +204,7 @@ El resultado general se mantiene en un rango estrecho entre especificaciones: la
 
 # Reproducibilidad
 
-El código, el diseño del análisis (con todas las reglas fijadas de antemano) y las instrucciones de descarga están en el repositorio. Para regenerar este informe:
+El código, el diseño del análisis (con todas las reglas fijadas antes de calcular la estandarización) y las instrucciones de descarga están en el repositorio. Para regenerar este informe:
 
 ```
 Rscript R/01_carga.R

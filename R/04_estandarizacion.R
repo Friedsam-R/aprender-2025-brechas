@@ -39,7 +39,7 @@ pesos_nac <- function(var) {
 pesos2_nac <- pesos_nac("estrato2")
 pesos3_nac <- pesos_nac("estrato3")
 pesos2_igual <- tibble(estrato = c("Estatal", "Privado"), peso = 0.5)
-# Jurisdiccion de referencia: la de mayor cantidad de alumnos (criterio fijado antes de ver resultados)
+# Jurisdiccion de referencia: la de mayor cantidad de alumnos (criterio fijado antes de calcular la estandarización)
 jur_ref <- obs$jurisdiccion[which.max(obs$n_alumnos)]
 pesos2_ref <- tasas2 |>
   filter(jurisdiccion == jur_ref) |>

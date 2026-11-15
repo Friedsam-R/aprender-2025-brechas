@@ -21,13 +21,15 @@ Convención: **[V]** verificado, **[S]** supuesto, **[P]** pendiente.
 - Cualquier dato del Relevamiento Anual.
 - Juicios sobre la gestión o la calidad de datos de una provincia.
 
-## 2. Reglas fijadas antes de ver resultados
+## 2. Reglas fijadas antes de calcular la estandarización
+
+Nota: cuando se fijaron, ya se conocían el desempeño observado por jurisdicción y los resultados de la auditoría. Lo que todavía no se había calculado era la estandarización ni sus sensibilidades.
 
 1. **Método:** estandarización directa. Para cada provincia p, el desempeño estandarizado es la suma, sobre los estratos h, de `w_h × p_ph`, donde `p_ph` es el % satisfactorio o avanzado de la provincia p en el estrato h y `w_h` es la proporción nacional de alumnos en ese estrato.
 2. **Pesos estándar:** composición nacional de 2025: estatal rural 9,0%, estatal urbano 64,1%, privado 26,9% [V].
 3. **Estratificación principal:** **2 estratos** (estatal y privado), válida para las 24 jurisdicciones. En todas hay al menos 613 alumnos privados y 2.372 estatales [V].
 4. **Estratificación secundaria:** **3 estratos** (estatal rural, estatal urbano, privado), solo para las provincias con al menos 500 alumnos en cada estrato. Quedan afuera CABA (0 en estatal rural), Santa Cruz (93) y Tierra del Fuego (5) [V].
-5. **Sin intervalos de muestreo:** la base ya viene agregada y ponderada. Por eso no se interpretan diferencias de posición entre provincias separadas por menos de 1 punto porcentual. Es un criterio práctico fijado de antemano, no un criterio estadístico.
+5. **Sin intervalos de muestreo:** la base ya viene agregada y ponderada. Por eso no se interpretan diferencias de posición entre provincias separadas por menos de 1 punto porcentual. Es un criterio práctico fijado antes de calcular la estandarización, no un criterio estadístico.
 6. **Todo lo corrido se reporta,** incluido lo que no cambia el ranking. Un resultado nulo se publica igual.
 7. **El lenguaje** del informe es descriptivo ("el ranking cambia de la posición X a la Y"), nunca valorativo ("la provincia rinde mejor de lo esperado").
 
@@ -78,7 +80,7 @@ Estado: A1 a A5 y B1 coinciden en las pruebas de Python [V]. La Pampa da 57,4% c
 **6.3 Sensibilidad (todas se reportan).**
 
 1. Estandarización con 3 estratos, en las 21 provincias elegibles.
-2. Pesos de referencia alternativos: pesos iguales para los estratos, o la composición de la jurisdicción de referencia (Buenos Aires, la de más alumnos; criterio fijado antes de ver resultados).
+2. Pesos de referencia alternativos: pesos iguales para los estratos, o la composición de la jurisdicción de referencia (Buenos Aires, la de más alumnos; criterio fijado antes de calcular la estandarización).
 3. Excluir CABA (única jurisdicción sin ruralidad estatal) del ranking.
 
 **6.4 Casos puntuales.** Se describe cómo cambia la posición de Formosa, Córdoba y CABA. Sin interpretaciones sobre causas.
