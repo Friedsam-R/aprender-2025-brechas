@@ -56,6 +56,8 @@ Los scripts frenan con un error si alguna dimensión o control de auditoría no 
 
 Ver la sección 7 de [`docs/diseno_proyecto_1.md`](docs/diseno_proyecto_1.md).
 
+Nota sobre Neuquén: según notas de prensa no alcanzó el umbral mínimo de participación en Aprender 2025 y no tiene resultados publicados en los informes (no verificado en el documento oficial); sus datos se incluyen en este ejercicio y excluirlos no cambia las conclusiones (porcentaje nacional de 55,0% a 55,1%; correlación entre rankings de 0,951 a 0,946).
+
 ## Autor
 
 Carlos Friedsam · [LinkedIn](https://www.linkedin.com/in/carlos-friedsam-93709513b/)
