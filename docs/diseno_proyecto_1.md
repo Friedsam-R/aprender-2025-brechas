@@ -37,7 +37,7 @@ Nota: cuando se fijaron, ya se conocían el desempeño observado por jurisdicci�
 
 | Archivo | Nombre en el proyecto | Dimensión |
 |---|---|---|
-| `2025_Base_APRENDER_-_Censal_-_Primaria_6_grado_-_Agregada_-_Desempeños_de_Matematica_in_.csv` | `aprender_2025_mat.csv` | 1.191 × 361 [V] |
+| `2025 Base APRENDER - Censal - Primaria 6 grado - Agregada - Desempeños de Matematica(in).csv` | `aprender_2025_mat.csv` | 1.191 × 361 [V] |
 
 - Fuente: datos abiertos de la Subsecretaría de Información y Evaluación Educativa (Secretaría de Educación). Ver https://www.argentina.gob.ar/educacion/evaluacion-e-informacion-educativa
 - Formato: `;` como separador, `,` como decimal, UTF-8 con BOM; los casilleros vacíos contienen un espacio [V].
@@ -93,6 +93,7 @@ Estado: A1 a A5 y B1 coinciden en las pruebas de Python [V]. La Pampa da 57,4% c
 4. Un estrato chico (estatal rural en varias provincias) da porcentajes ruidosos; por eso la estratificación principal es de 2 estratos.
 5. Los ponderadores ya vienen aplicados y no se leyó el documento que explica qué representan [P].
 6. Es una foto de 2025: no dice nada sobre evolución.
+7. **Neuquén:** según notas de prensa sobre Aprender 2025, no alcanzó el umbral mínimo de participación y no tiene resultados publicados en los informes; esto no se verificó en el documento oficial. Sus datos figuran en el archivo y se incluyen en este ejercicio. Un cálculo aparte (no incluido en los scripts) muestra que excluirla cambia el porcentaje nacional de 55,0% a 55,1% y la correlación entre rankings de 0,951 a 0,946, con ningún cambio de más de un puesto en el ranking observado.
 
 ## 8. Registro de supuestos
 

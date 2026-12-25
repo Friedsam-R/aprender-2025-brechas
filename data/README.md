@@ -6,7 +6,7 @@ Los archivos de datos **no se suben al repositorio** (la carpeta `data/raw/` est
 
 | Campo | Valor |
 |---|---|
-| Nombre original | `2025_Base_APRENDER_-_Censal_-_Primaria_6_grado_-_Agregada_-_Desempeños_de_Matematica_in_.csv` |
+| Nombre original | `2025 Base APRENDER - Censal - Primaria 6 grado - Agregada - Desempeños de Matematica(in).csv` |
 | Guardar como | `data/raw/aprender_2025_mat.csv` |
 | Dimensión esperada | 1.191 filas x 361 columnas |
 | Formato | separador `;`, decimal `,`, UTF-8 con BOM |

@@ -200,7 +200,8 @@ El resultado general se mantiene en un rango estrecho entre especificaciones: la
 3. **Pesos de 2025**: dependen de la composición nacional de ese año.
 4. **Ponderadores**: las bases ya vienen ponderadas, y no se leyó el documento que explica qué representan los pesos ni cómo se trata la no respuesta.
 5. **Foto de un año**: no dice nada sobre evolución.
-6. **Descriptivo**: nada de lo anterior debe leerse como efecto de la gestión, de una política o de la calidad de una jurisdicción.
+6. **Neuquén:** según notas de prensa sobre Aprender 2025, no alcanzó el umbral mínimo de participación y no tiene resultados publicados en los informes; esto no se verificó en el documento oficial. Sus datos figuran en el archivo y se incluyen en este ejercicio. Un cálculo aparte (no incluido en los scripts) muestra que excluirla cambia el porcentaje nacional de 55,0% a 55,1% y la correlación entre rankings de 0,951 a 0,946, con ningún cambio de más de un puesto en el ranking observado.
+7. **Descriptivo**: nada de lo anterior debe leerse como efecto de la gestión, de una política o de la calidad de una jurisdicción.
 
 # Reproducibilidad
 
